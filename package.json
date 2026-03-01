@@ -1,6 +1,6 @@
 {
   "name": "@mixxtor/adonisjs-lucid-extensions",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Useful query builder extensions (macros) for AdonisJS Lucid ORM",
   "engines": {
     "node": ">=20.6.0"
