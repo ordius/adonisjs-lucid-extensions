@@ -1,5 +1,5 @@
 /*
- * @mixxtor/adonisjs-lucid-extensions
+ * @ordius/adonisjs-lucid-extensions
  *
  * (c) Mixxtor Radcliffe <mixxtor@gmail.com>
  *

@@ -1,5 +1,5 @@
 /*
- * @mixxtor/adonisjs-lucid-extensions
+ * @ordius/adonisjs-lucid-extensions
  *
  * (c) Mixxtor Radcliffe <mixxtor@gmail.com>
  *
@@ -30,6 +30,6 @@ export async function configure(command: ConfigureCommand) {
    * Register provider
    */
   await codemods.updateRcFile((rcFile) => {
-    rcFile.addProvider('@mixxtor/adonisjs-lucid-extensions/provider')
+    rcFile.addProvider('@ordius/adonisjs-lucid-extensions/provider')
   })
 }

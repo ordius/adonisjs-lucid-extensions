@@ -1,19 +1,19 @@
-# @mixxtor/adonisjs-lucid-extensions
+# @ordius/adonisjs-lucid-extensions
 
-![npm](https://img.shields.io/npm/v/@mixxtor/adonisjs-lucid-extensions)
-![license](https://img.shields.io/npm/l/@mixxtor/adonisjs-lucid-extensions)
-![downloads](https://img.shields.io/npm/dm/@mixxtor/adonisjs-lucid-extensions)
+![npm](https://img.shields.io/npm/v/@ordius/adonisjs-lucid-extensions)
+![license](https://img.shields.io/npm/l/@ordius/adonisjs-lucid-extensions)
+![downloads](https://img.shields.io/npm/dm/@ordius/adonisjs-lucid-extensions)
 
 Useful query builder extensions (macros) for [AdonisJS Lucid ORM](https://lucid.adonisjs.com). Adds convenient methods like `exists()`, `pluck()`, `find()`, `getCount()`, `search()`, `lazy()`, `chunk()` and more to both `DatabaseQueryBuilder` and `ModelQueryBuilder`.
 
 ## Installation
 
 ```bash
-npm install @mixxtor/adonisjs-lucid-extensions
+npm install @ordius/adonisjs-lucid-extensions
 ```
 
 ```bash
-node ace configure @mixxtor/adonisjs-lucid-extensions
+node ace configure @ordius/adonisjs-lucid-extensions
 ```
 
 This will register the provider in your `adonisrc.ts` automatically.
@@ -199,10 +199,7 @@ const results = await Post.query().search('adonisjs', 'title_vector')
 Add a relevance rank column to search results. Must be chained after `search()`.
 
 ```typescript
-const results = await Post.query()
-  .search('adonisjs tutorial')
-  .rank()
-  .select('*')
+const results = await Post.query().search('adonisjs tutorial').rank().select('*')
 // Adds: ts_rank_cd("search_vector", plainto_tsquery(...)) AS rank
 // Ordered by rank DESC
 ```
@@ -235,25 +232,25 @@ for await (const batch of User.query().chunk(500)) {
 
 ## Complete API Reference
 
-| Target | Method | Description |
-|---|---|---|
-| `DatabaseQueryBuilder` | `exists()` | Check if records exist |
-| `ModelQueryBuilder` | `whereEqual(fields)` | WHERE for multiple fields |
-| | `whereUid(uid)` | WHERE by primary key |
-| | `find(uid)` | Find by primary key |
-| | `findOrFail(uid)` | Find or throw |
-| | `exists()` | Check existence |
-| | `except(modelOrId)` | Exclude from results |
-| | `last()` | Last record by `created_at` |
-| | `getCount(column?)` | Count records |
-| | `pluck(column, key?)` | Extract column values |
-| | `updateOrFail(data)` | Update or throw |
-| | `deleteOrFail()` | Delete or throw |
-| | `paginateUsing(request)` | Paginate from request |
-| | `search(query, vectorColumn?)` | PostgreSQL full-text search |
-| | `rank(vectorColumn?)` | Rank search results |
-| | `lazy(size?, column?)` | Keyset-based lazy iteration |
-| | `chunk(size?)` | Chunked batch iteration |
+| Target                 | Method                         | Description                 |
+| ---------------------- | ------------------------------ | --------------------------- |
+| `DatabaseQueryBuilder` | `exists()`                     | Check if records exist      |
+| `ModelQueryBuilder`    | `whereEqual(fields)`           | WHERE for multiple fields   |
+|                        | `whereUid(uid)`                | WHERE by primary key        |
+|                        | `find(uid)`                    | Find by primary key         |
+|                        | `findOrFail(uid)`              | Find or throw               |
+|                        | `exists()`                     | Check existence             |
+|                        | `except(modelOrId)`            | Exclude from results        |
+|                        | `last()`                       | Last record by `created_at` |
+|                        | `getCount(column?)`            | Count records               |
+|                        | `pluck(column, key?)`          | Extract column values       |
+|                        | `updateOrFail(data)`           | Update or throw             |
+|                        | `deleteOrFail()`               | Delete or throw             |
+|                        | `paginateUsing(request)`       | Paginate from request       |
+|                        | `search(query, vectorColumn?)` | PostgreSQL full-text search |
+|                        | `rank(vectorColumn?)`          | Rank search results         |
+|                        | `lazy(size?, column?)`         | Keyset-based lazy iteration |
+|                        | `chunk(size?)`                 | Chunked batch iteration     |
 
 ## License
 
