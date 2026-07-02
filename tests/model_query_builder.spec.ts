@@ -8,7 +8,7 @@
  */
 
 import { test } from '@japa/runner'
-import { Database } from '@adonisjs/lucid/database'
+import { type Database } from '@adonisjs/lucid/database'
 import {
   createDatabase,
   createTables,
@@ -208,22 +208,5 @@ test.group('ModelQueryBuilder extensions', (group) => {
     await assert.rejects(async () => {
       await TestPost.query().where('id', -1).deleteOrFail()
     })
-  })
-
-  // --- paginateUsing ---
-
-  test('paginateUsing paginates using request params', async ({ assert }) => {
-    // Create a mock request object
-    const mockRequest = {
-      input(key: string, defaultValue: any) {
-        if (key === 'page') return 1
-        if (key === 'limit') return 5
-        return defaultValue
-      },
-    } as any
-
-    const result = await TestPost.query().paginateUsing(mockRequest)
-    assert.isNotNull(result)
-    assert.isAtMost(result.length, 5)
   })
 })

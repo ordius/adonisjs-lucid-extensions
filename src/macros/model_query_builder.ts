@@ -9,7 +9,6 @@
 
 import { BaseModel } from '@adonisjs/lucid/orm'
 import type { ModelQueryBuilder } from '@adonisjs/lucid/orm'
-import type { Request } from '@adonisjs/core/http'
 import { errors } from '@adonisjs/lucid'
 
 /**
@@ -191,14 +190,4 @@ export function rankMacroFn(this: ModelQueryBuilder, vectorColumn = 'search_vect
     'rank',
     'DESC'
   )
-}
-
-/**
- * Paginate query results using request parameters.
- * @param request - The HTTP request object containing pagination parameters.
- */
-export function paginateUsingMacroFn(this: ModelQueryBuilder, request: Request) {
-  const page = request.input('page', 1)
-  const limit = request.input('limit', 15)
-  return this.paginate(page, limit)
 }

@@ -24,7 +24,6 @@ import {
   getCountMacroFn,
   searchMacroFn,
   rankMacroFn,
-  paginateUsingMacroFn,
 } from './model_query_builder.js'
 import { lazyMacroFn, chunkMacroFn } from './iterators.js'
 
@@ -55,7 +54,6 @@ export function registerLucidExtensionsMacro() {
   ModelQueryBuilder.macro('getCount', getCountMacroFn as any)
   ModelQueryBuilder.macro('search', searchMacroFn)
   ModelQueryBuilder.macro('rank', rankMacroFn)
-  ModelQueryBuilder.macro('paginateUsing', paginateUsingMacroFn)
   ModelQueryBuilder.macro('lazy', lazyMacroFn)
   ModelQueryBuilder.macro('chunk', chunkMacroFn)
 }

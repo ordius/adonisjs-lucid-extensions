@@ -8,12 +8,7 @@
  */
 
 import type { BaseModel } from '@adonisjs/lucid/orm'
-import type {
-  LucidModel,
-  ModelAttributes,
-  ModelQueryBuilderContract,
-} from '@adonisjs/lucid/types/model'
-import type { Request } from '@adonisjs/core/http'
+import type { LucidModel, ModelAttributes } from '@adonisjs/lucid/types/model'
 
 export interface DatabaseQueryBuilderExtensions {
   /**
@@ -164,12 +159,6 @@ export interface ModelQueryBuilderExtensions<
    * @param vectorColumn - The name of the column containing the search vector.
    */
   rank(vectorColumn?: string): this
-
-  /**
-   * Paginate query results using request parameters.
-   * @param request - The HTTP request object containing pagination parameters.
-   */
-  paginateUsing(request: Request): ReturnType<ModelQueryBuilderContract<Model, Result>['paginate']>
 
   /**
    * Chunk query results into smaller sets.
