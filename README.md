@@ -20,9 +20,9 @@ This will register the provider in your `adonisrc.ts` automatically.
 
 ## Requirements
 
-- AdonisJS v6+ (or v7+)
-- Lucid ORM v21+ (or v22+)
-- Node.js >= 20.11.0
+- AdonisJS v7
+- Lucid ORM v22+
+- Node.js >= 24.0.0
 
 ## Usage
 
