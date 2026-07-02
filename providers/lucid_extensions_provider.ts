@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
-import { ApplicationService } from '@adonisjs/core/types'
+import { type ApplicationService } from '@adonisjs/core/types'
 import { registerLucidExtensionsMacro } from '../src/macros/register.js'
 
 // Side-effect import to ensure type augmentations are included when provider is imported
